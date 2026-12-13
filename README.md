@@ -29,20 +29,19 @@ Dialga pairs Codex usage on this Mac with official ChatGPT quota readings for th
 
 ## Quick Start
 
-Use macOS 13 or later, Xcode Command Line Tools with Swift 5.9 or later, and Python 3.9 or later. Run Codex on this Mac to create session logs under `~/.codex/`.
+**[Download Dialga for Apple silicon (ZIP)](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/Umarua-chan/dialga/releases/tag/v1.0.0)
 
-Run the following command from the repository root.
+This build runs on Apple silicon (arm64). Dialga requires macOS 13 or later and Python 3.9 or later. Run Codex on this Mac to create session logs under `~/.codex/`. Git enables worktree grouping.
 
-```sh
-./package.sh build
-```
+The app has an ad hoc signature. It has no Developer ID signature or Apple notarization. Gatekeeper may display a warning or block the app.
 
-The script creates `build/Dialga.app` and a ZIP file. The app targets your Mac’s architecture and uses an ad hoc signature without notarization. If either output exists, the script stops. In that case, replace `build` with an empty directory and run the command again.
+1. Double-click the ZIP in Finder to extract `Dialga.app`.
+2. Drag `Dialga.app` to **Applications**.
+3. Open Dialga from **Applications**. A gauge appears in the menu bar.
 
-1. Open `build/Dialga.app` in Finder.
-2. Click the gauge in the menu bar to check your balance and reset countdown. If **5h** lacks a valid reading, the menu bar falls back to **Week** until five-hour readings resume, provided a weekly balance is available.
-3. Right-click the gauge and choose **Settings** (设置) → **语言 / Language** to switch between **简体中文** and **English**. Dialga defaults to Simplified Chinese, applies your choice immediately and remembers it across launches.
-4. Right-click the gauge and choose **Quota** to see weekly readings. If both pools are available, select **Primary** or **Reserve** to view them separately.
+- To switch to English, right-click the gauge and choose **设置 → 语言 / Language → English**. Dialga defaults to Simplified Chinese, applies your choice immediately and remembers it across launches.
+- Click the gauge to check your balance and reset countdown. If **5h** lacks a valid reading, the menu bar falls back to **Week** until five-hour readings resume, provided a weekly balance is available.
+- Right-click the gauge and choose **Quota** to see weekly readings. If both pools are available, select **Primary** or **Reserve** to view them separately.
 
 Dialga reads local Codex logs and saved records without contacting the quota API. **Usage** shows local token counts even when quota readings are missing.
 
@@ -52,6 +51,18 @@ Dialga reads local Codex logs and saved records without contacting the quota API
 Dialga uses the first executable it finds in this order — `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`, `/usr/bin/python3`. To read zstd-compressed logs, it needs built-in zstd support in Python 3.14 or later, the `zstandard` module available to that interpreter, or the `zstd` command.
 
 </details>
+
+### Build from source
+
+Install Xcode Command Line Tools with Swift 5.9 or later. From the repository root, run the following command.
+
+```sh
+./package.sh build
+```
+
+The script creates `build/Dialga.app` and a ZIP file for your Mac’s architecture. The app uses an ad hoc signature without notarization. Open `build/Dialga.app` in Finder.
+
+If either output exists, the script stops. In that case, replace `build` with an empty directory and run the command again.
 
 ## Quota efficiency
 

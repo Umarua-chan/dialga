@@ -29,21 +29,51 @@ Dialga pairs Codex usage on this Mac with official ChatGPT quota readings for th
 
 ## Quick Start
 
-**[Download Dialga for Apple silicon (ZIP)](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/Umarua-chan/dialga/releases/tag/v1.0.0)
+### Option 1 · Install the Apple silicon build
 
-This build runs on Apple silicon (arm64). Dialga requires macOS 13 or later and Python 3.9 or later. Run Codex on this Mac to create session logs under `~/.codex/`. Git enables worktree grouping.
+**[Download Dialga (ZIP)](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip)** · [SHA-256 checksum file](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip.sha256) · [v1.0.0 release notes](https://github.com/Umarua-chan/dialga/releases/tag/v1.0.0)
 
-The app has an ad hoc signature. It has no Developer ID signature or Apple notarization. Gatekeeper may display a warning or block the app.
+This build requires a Mac with Apple silicon (arm64), macOS 13 or later and Python 3.9 or later.
 
-1. Double-click the ZIP in Finder to extract `Dialga.app`.
-2. Drag `Dialga.app` to **Applications**.
-3. Open Dialga from **Applications**. A gauge appears in the menu bar.
+1. Save the ZIP and the checksum file in the same folder.
+2. In Terminal, run `shasum -a 256 -c Dialga-1.0.0.zip.sha256` in that folder. Continue only if you see `Dialga-1.0.0.zip: OK`.
+3. Double-click the ZIP in Finder to extract `Dialga.app`.
+4. Drag `Dialga.app` to **Applications**.
+5. Open Dialga from **Applications**.
 
-- To switch to English, right-click the gauge and choose **设置 → 语言 / Language → English**. Dialga defaults to Simplified Chinese, applies your choice immediately and remembers it across launches.
-- Click the gauge to check your balance and reset countdown. If **5h** lacks a valid reading, the menu bar falls back to **Week** until five-hour readings resume, provided a weekly balance is available.
+<details>
+<summary>What if macOS can’t verify the developer? (Gatekeeper)</summary>
+
+Dialga is signed ad hoc, with no Developer ID signature or Apple notarization.
+
+**Stop the installation if macOS reports damage or malware.** Keep Gatekeeper and other system protections enabled.
+
+If the only warning is that macOS can’t verify the developer, proceed only if you trust the source and the checksum matches. After trying to open Dialga, go to **System Settings → Privacy & Security**. Click **Open Anyway** next to Dialga, then **Open** to confirm. See [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
+
+</details>
+
+### Option 2 · Build from source
+
+Install Xcode Command Line Tools with Swift 5.9 or later to build Dialga. Running the app requires macOS 13 or later and Python 3.9 or later.
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/Umarua-chan/dialga.git
+cd dialga
+./package.sh build
+```
+
+In Finder, drag `build/Dialga.app` to **Applications** and open it there.
+
+The script signs the app ad hoc and creates a ZIP for your Mac’s architecture. If either output exists, rerun the script with an empty directory in place of `build`.
+
+### First use
+
+- Run Codex on this Mac to create session logs under `~/.codex/`. Git enables worktree grouping.
+- Click the gauge in the menu bar to check your balance and reset countdown. If **5h** lacks a valid reading, the menu bar shows **Week** when available until five-hour readings resume.
 - Right-click the gauge and choose **Quota** to see weekly readings. If both pools are available, select **Primary** or **Reserve** to view them separately.
+- Dialga defaults to Simplified Chinese. To switch languages, right-click the gauge and choose **设置 → 语言 / Language → English**. Dialga applies your choice immediately and remembers it across launches.
 
-Dialga reads local Codex logs and saved records without contacting the quota API. **Usage** shows local token counts even when quota readings are missing.
+Dialga reads local logs and saved records without contacting the quota API. **Usage** shows local token counts even without quota readings.
 
 <details>
 <summary>Python paths and compressed logs</summary>
@@ -51,18 +81,6 @@ Dialga reads local Codex logs and saved records without contacting the quota API
 Dialga uses the first executable it finds in this order — `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`, `/usr/bin/python3`. To read zstd-compressed logs, it needs built-in zstd support in Python 3.14 or later, the `zstandard` module available to that interpreter, or the `zstd` command.
 
 </details>
-
-### Build from source
-
-Install Xcode Command Line Tools with Swift 5.9 or later. From the repository root, run the following command.
-
-```sh
-./package.sh build
-```
-
-The script creates `build/Dialga.app` and a ZIP file for your Mac’s architecture. The app uses an ad hoc signature without notarization. Open `build/Dialga.app` in Finder.
-
-If either output exists, the script stops. In that case, replace `build` with an empty directory and run the command again.
 
 ## Quota efficiency
 

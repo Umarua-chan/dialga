@@ -29,21 +29,51 @@ Dialga 将本机 Codex 用量与同期 ChatGPT 官方额度读数配对。你可
 
 ## 快速开始
 
-**[下载适用于 Apple 芯片的 Dialga（ZIP）](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip)** · [发布说明与 SHA-256 校验文件](https://github.com/Umarua-chan/dialga/releases/tag/v1.0.0)
+### 方式一 · 安装 Apple 芯片版
 
-安装包适用于配备 Apple 芯片（arm64）的 Mac，需要 macOS 13 或更高版本和 Python 3.9 或更高版本。在本机运行 Codex，让它在 `~/.codex/` 中生成会话日志。按工作区分组需要 Git。
+**[下载 Dialga（ZIP）](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip)** · [SHA-256 校验文件](https://github.com/Umarua-chan/dialga/releases/download/v1.0.0/Dialga-1.0.0.zip.sha256) · [v1.0.0 版本页](https://github.com/Umarua-chan/dialga/releases/tag/v1.0.0)
 
-应用采用临时签名（ad hoc），未使用 Developer ID 签名，也未通过 Apple 公证。Gatekeeper 可能显示警告或阻止应用打开。
+安装包适用于配备 Apple 芯片（arm64）的 Mac，需要 macOS 13 或更高版本和 Python 3.9 或更高版本。
 
-1. 在访达中双击 ZIP 文件，解压得到 `Dialga.app`。
-2. 将 `Dialga.app` 拖到「应用程序」。
-3. 从「应用程序」打开 Dialga。菜单栏会出现仪表图标。
+1. 将 ZIP 和校验文件下载到同一文件夹。
+2. 在该文件夹打开终端，运行 `shasum -a 256 -c Dialga-1.0.0.zip.sha256`。仅在显示 `Dialga-1.0.0.zip: OK` 时继续。
+3. 在访达中双击 ZIP 文件，解压得到 `Dialga.app`。
+4. 将 `Dialga.app` 拖到「应用程序」。
+5. 从「应用程序」打开 Dialga。
 
-- 右键点击仪表图标，选择「设置 → 语言 / Language」可在「简体中文」和「English」之间切换。默认使用简体中文，选择立即生效并在重启后保留。
-- 点击仪表图标查看余量和重置倒计时。若 **5h** 缺少有效读数，菜单栏会暂时显示可用的周余量 **Week**，收到有效的 5 小时读数后恢复显示 **5h**。
+<details>
+<summary>macOS 提示无法验证开发者，怎么办？（Gatekeeper）</summary>
+
+Dialga 采用临时签名（ad hoc），未使用 Developer ID 签名，也未通过 Apple 公证。
+
+**若 macOS 提示应用已损坏或含有恶意软件，请停止安装。** 请勿关闭 Gatekeeper 或其他系统防护。
+
+如果 macOS 仅提示无法验证开发者，请在确认来源可信且校验通过后再继续。尝试打开 Dialga 后，前往「系统设置 → 隐私与安全性」，在 Dialga 旁点击「仍要打开」，再点击「打开」确认。详见 [Apple 安全打开应用指南](https://support.apple.com/en-us/102445)。
+
+</details>
+
+### 方式二 · 从源码构建
+
+构建前，请安装包含 Swift 5.9 或更高版本的 Xcode 命令行工具。运行应用需要 macOS 13 或更高版本和 Python 3.9 或更高版本。
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/Umarua-chan/dialga.git
+cd dialga
+./package.sh build
+```
+
+在访达中将 `build/Dialga.app` 拖到「应用程序」，再从「应用程序」打开 Dialga。
+
+脚本为本机架构构建应用，添加临时签名并生成 ZIP 文件。若应用或 ZIP 已存在，请将 `build` 换成空目录再运行。
+
+### 首次使用
+
+- 在本机运行 Codex，让它在 `~/.codex/` 中生成会话日志。按工作区分组需要 Git。
+- 点击菜单栏的仪表图标查看余量和重置倒计时。若 **5h** 缺少有效读数，菜单栏会暂时显示可用的周余量 **Week**，收到有效的 5 小时读数后恢复显示 **5h**。
 - 右键点击图标，选择「额度」查看周额度。有两个额度池时，可分别查看「主额度」和「备用额度」。
+- 右键点击图标，选择「设置 → 语言 / Language」，可在「简体中文」和「English」之间切换。默认使用简体中文，选择立即生效并在重启后保留。
 
-Dialga 从本机 Codex 日志和已保存的记录读取额度，不请求额度接口。缺少额度读数时，仍可在「用量」查看本机 Token。
+Dialga 读取本机 Codex 日志和已保存的记录，不请求额度接口。缺少额度读数时，仍可在「用量」查看本机 Token。
 
 <details>
 <summary>Python 路径与压缩日志</summary>
@@ -51,18 +81,6 @@ Dialga 从本机 Codex 日志和已保存的记录读取额度，不请求额度
 Dialga 依次查找 `/opt/homebrew/bin/python3`、`/usr/local/bin/python3` 和 `/usr/bin/python3`，使用第一个可执行文件。读取 zstd 压缩日志需要 Python 3.14 或更高版本的 zstd 支持、该解释器可导入的 `zstandard` 模块或 `zstd` 命令，三者任选其一。
 
 </details>
-
-### 从源码构建
-
-安装含 Swift 5.9 或更高版本的 Xcode 命令行工具。在仓库根目录运行以下命令。
-
-```sh
-./package.sh build
-```
-
-脚本生成适用于本机架构的 `build/Dialga.app` 和 ZIP 文件。应用采用临时签名，未经公证。在访达中打开 `build/Dialga.app`。
-
-若应用或 ZIP 已存在，脚本会停止。请将 `build` 换成空目录再运行。
 
 ## 额度效率
 

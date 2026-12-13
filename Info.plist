@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>com.umaru.dialga</string>
+    <key>CFBundleName</key><string>Dialga</string>
+    <key>CFBundleDisplayName</key><string>Dialga</string>
+    <key>CFBundleExecutable</key><string>Dialga</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>Dialga.icns</string>
+    <key>CFBundleShortVersionString</key><string>1.0.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+    <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>en</string></array>
+    <key>CFBundleGetInfoString</key><string>Dialga · Codex Usage Monitor</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+</dict>
+</plist>
